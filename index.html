@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interdimensional Archives</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Schwifty';
+      src: url('fonts/schwifty.ttf');
+    }
+
+    h1, h2 {
+      font-family: 'Schwifty';
+      color: #934bcd;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+    }
+
+    h5 {
+      font-family: 'Orbitron';
+    }
+
+    body {
+      color: white;
+    }
+
+    #bg-video {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: #35c9dd;
+    }
+
+    .navbar a {
+      color: white;
+      font-family: 'Schwifty';
+      font-size: 1.3rem;
+    }
+
+    .banner {
+      background-image: url('images/banner.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: top;
+      height: 550px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-top: 30px;
+    }
+
+    .section {
+      margin-top: 80px;
+      margin-bottom: 80px;
+    }
+
+    .about-box {
+      background-color: black;
+      border: 2px solid #35c9dd;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .about-box p {
+      font-family: 'Orbitron';
+      font-size: 1.1rem;
+    }
+
+    .box {
+      background-color: black;
+      border: 2px solid #35c9dd;
+      border-radius: 15px;
+      padding: 10px;
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #97ce4c;
+    }
+
+    .box a {
+      color: #35c9dd;
+    }
+
+    .episode-pic {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .planet-pic {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    footer {
+      background-color: black;
+      border-top: 2px solid #35c9dd;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="images/live.mp4" type="video/mp4">
+  </video>
+
+  <nav class="navbar px-3">
+    <a class="navbar-brand" href="index.html">Interdimensional Archives</a>
+    <div>
+      <a class="me-3" href="characters.html">Characters</a>
+      <a href="episodes.html">Episodes</a>
+    </div>
+  </nav>
+
+  <div class="banner">
+    <h1 class="display-4 fw-bold">Interdimensional Archives</h1>
+  </div>
+
+  <div class="container section">
+    <div class="about-box">
+      <h2>About the Show</h2>
+      <p>
+   Rick and Morty is an animated sci-fi comedy created by Dan Harmon and Justin Roiland.
+  It premiered on Adult Swim in December 2013 and has since become one of the network's biggest shows.
+</p>
+<p>
+   The story centers on Rick Sanchez, a genius scientist with zero regard for rules, and his anxious
+  grandson Morty Smith. With Rick's portal gun, the two jump between planets and alternate realities,
+  and almost every trip goes sideways in ways that are equal parts hilarious and disturbing.
+</p>
+<p>
+  At home, the rest of the Smith family gets pulled into the mess too: Beth, Morty's mom and Rick's
+  daughter; Jerry, his insecure dad; and Summer, his older sister who's way more capable than anyone
+  gives her credit for.
+</p>
+    </div>
+  </div>
+
+  <div class="container text-center section">
+    <h2>Featured Characters</h2>
+    <div class="row" id="characters"></div>
+  </div>
+
+  <div class="container text-center section">
+    <h2>Featured Episodes</h2>
+    <div class="row" id="episodes"></div>
+  </div>
+
+  <div class="container text-center section">
+    <h2>Planets</h2>
+    <div class="row" id="planets"></div>
+  </div>
+
+  <footer class="text-center py-3">
+    <p>Data from the Rick and Morty API</p>
+  </footer>
+
+  <script>
+    let characterList = document.getElementById("characters");
+    let episodeList = document.getElementById("episodes");
+    let planetList = document.getElementById("planets");
+
+    fetch("https://rickandmortyapi.com/api/character/1,2,3,4,5")
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(characters) {
+        characters.forEach(function(character) {
+          characterList.innerHTML += `
+            <div class="col-md-4 mb-4">
+              <div class="box">
+                <img src="${character.image}" class="img-fluid">
+                <h5>${character.name}</h5>
+                <a href="character.html?id=${character.id}">View Details</a>
+              </div>
+            </div>
+          `;
+        });
+      })
+      .catch(function() {
+        characterList.textContent = "Could not load characters";
+      });
+
+    fetch("https://rickandmortyapi.com/api/episode/1,2,3,4,5")
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(episodes) {
+        episodes.forEach(function(episode) {
+          episodeList.innerHTML += `
+            <div class="col-md-4 mb-4">
+              <div class="box">
+                <img src="images/season1.webp" class="episode-pic mb-2">
+                <h5>${episode.name}</h5>
+                <p>${episode.episode}</p>
+                <p>Aired: ${episode.air_date}</p>
+              </div>
+            </div>
+          `;
+        });
+      })
+      .catch(function() {
+        episodeList.textContent = "Could not load episodes";
+      });
+
+    fetch("https://rickandmortyapi.com/api/location/?type=planet")
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        let count = 1;
+
+        data.results.forEach(function(planet) {
+          if (count <= 6) {
+            planetList.innerHTML += `
+              <div class="col-md-4 mb-4">
+                <div class="box">
+                  <img src="images/planet${count}.jpg" class="planet-pic mb-2">
+                  <h5>${planet.name}</h5>
+                  <p>Dimension: ${planet.dimension}</p>
+                  <p>Residents: ${planet.residents.length}</p>
+                </div>
+              </div>
+            `;
+          }
+          count = count + 1;
+        });
+      })
+      .catch(function() {
+        planetList.textContent = "Could not load planets";
+      });
+  </script>
+</body>
+</html>
