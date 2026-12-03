@@ -83,7 +83,7 @@
     <a class="navbar-brand" href="index.html">Interdimensional Archives</a>
     <div>
       <a class="me-3" href="characters.html">Characters</a>
-      <a  href="episodes.html">Episodes</a>
+      <a href="episodes.html">Episodes</a>
     </div>
   </nav>
 
@@ -92,11 +92,11 @@
 
     <div class="d-flex justify-content-center mb-4">
       <select id="season" class="form-select w-50 me-2" onchange="getEpisodes()">
-        <option value="S01">Season 1</option>
-        <option value="S02">Season 2</option>
-        <option value="S03">Season 3</option>
-        <option value="S04">Season 4</option>
-        <option value="S05">Season 5</option>
+        <option value="1">Season 1</option>
+        <option value="2">Season 2</option>
+        <option value="3">Season 3</option>
+        <option value="4">Season 4</option>
+        <option value="5">Season 5</option>
       </select>
       <button onclick="getEpisodes()" class="btn btn-info">Show</button>
     </div>
@@ -108,6 +108,7 @@
   <footer class="text-center py-3">
     <p>Data from the Rick and Morty API</p>
   </footer>
+
   <script>
     let seasonMenu = document.getElementById("season");
     let message = document.getElementById("message");
@@ -144,6 +145,5 @@
 
     getEpisodes();
   </script>
- 
 </body>
 </html>
